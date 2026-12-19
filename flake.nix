@@ -13,10 +13,10 @@
   }:
     flake-utils.lib.eachDefaultSystem (system: let
       pkgs = nixpkgs.legacyPackages.${system};
+      dotnet-sdk = pkgs.dotnetCorePackages.sdk_11_0;
     in {
       devShells.default = pkgs.mkShell {
-        buildInputs =
-          [pkgs.alejandra pkgs.nodejs pkgs.dotnet-sdk_9 pkgs.python3 pkgs.xmlstarlet];
+        buildInputs = [pkgs.alejandra pkgs.nodejs dotnet-sdk pkgs.python3 pkgs.xmlstarlet];
       };
     });
 }

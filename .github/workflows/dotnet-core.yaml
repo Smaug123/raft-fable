@@ -12,11 +12,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@ee0669bd1cc54295c223e0bb666b733df41de1c5 # v2
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     - name: Setup .NET Core
-      uses: actions/setup-dotnet@871f041373faaad213a635d9afb62905ec029bbb # v1
+      uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
       with:
-        dotnet-version: 6.0.100
+        dotnet-version: '11.0.x'
     - name: Install dependencies
       run: dotnet restore Raft.sln
     - name: Build
@@ -27,3 +27,12 @@ jobs:
       run: dotnet tool restore
     - name: Run Fantomas
       run: dotnet tool run fantomas --check .
+
+  all-required-checks-complete:
+    if: ${{ always() }}
+    needs: [build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: G-Research/common-actions/check-required-lite@2b7dc49cb14f3344fbe6019c14a31165e258c059
+        with:
+          needs-context: ${{ toJSON(needs) }}
